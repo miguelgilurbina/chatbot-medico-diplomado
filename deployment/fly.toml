@@ -1,0 +1,42 @@
+# Fly.io configuration for ChatBot Médico Backend
+app = "chatbot-medico-api"
+primary_region = "scl"  # Santiago, Chile
+
+[build]
+  dockerfile = "../backend/Dockerfile"
+
+[env]
+  ENVIRONMENT = "production"
+  DEBUG = "False"
+  POSTGRES_PORT = "5432"
+  MINSAL_API_BASE_URL = "https://midas.minsal.cl/farmacia_v2/WS"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/api/v1/health"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512
+
+# PostgreSQL database configuration
+# Run: fly postgres create --name chatbot-medico-db --region scl
+# Then attach: fly postgres attach chatbot-medico-db
+
+# Secrets to set (use: fly secrets set KEY=value):
+# - OPENAI_API_KEY
+# - POSTGRES_PASSWORD
+# - QDRANT_URL (optional)
+# - QDRANT_API_KEY (optional)
