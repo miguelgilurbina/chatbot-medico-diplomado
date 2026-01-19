@@ -2,6 +2,26 @@
 
 Sistema de chatbot médico para consultas sobre farmacias de turno y medicamentos en Chile.
 
+## 🌳 Workflow GitFlow
+
+**Ramas principales:**
+- `main` - Código en producción (protegida)
+- `develop` - Desarrollo e integración (protegida) ← **Base para features**
+
+**Para contribuir:**
+1. Lee `EMPEZAR_AQUI.md` primero
+2. Lee `docs/GITFLOW_GUIDE.md` para workflow completo
+3. Lee `GITFLOW_QUICKSTART.md` para comandos rápidos
+
+**Quick Start:**
+```bash
+git checkout develop && git pull origin develop && git checkout -b feature/tu-feature
+# ... hacer cambios ...
+git add . && git commit -m "feat: descripción"
+git push -u origin feature/tu-feature
+gh pr create --base develop
+```
+
 ## 🎯 Descripción del Proyecto
 
 Este proyecto implementa un chatbot conversacional que:
